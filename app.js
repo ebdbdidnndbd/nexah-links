@@ -246,7 +246,7 @@
       });
 
       const meta = CHAPTERS[current];
-      if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+      if (counter) counter.textContent = `المشهد ${current + 1} من ${slides.length}`;
       if (chTitle && meta) chTitle.textContent = meta.title;
       if (chDesc && meta) chDesc.textContent = meta.desc;
 
@@ -308,7 +308,7 @@
     document.querySelectorAll("[data-download-link]").forEach((link) => {
       link.setAttribute("href", DEFAULT_APK_URL);
       link.addEventListener("click", () => {
-        showToast("بدأ تنزيل nexaH.apk.");
+        showToast("إذا ظهر تنبيه كروم اضغط «التنزيل على أي حال».");
       });
     });
   }
@@ -390,7 +390,7 @@
       }
 
       const body = String(data.body || "");
-      const shaMatch = body.match(/APK\s*\(SHA-256\):?\**\s*`?([A-Fa-f0-9]{64})`?/);
+      const shaMatch = body.match(/APK\s*\(SHA-256\)\s*:?\**\s*`?([A-Fa-f0-9]{64})`?/);
       if (shaMatch && shaMatch[1]) {
         const row = document.getElementById("apkShaRow");
         const val = document.getElementById("apkShaVal");
