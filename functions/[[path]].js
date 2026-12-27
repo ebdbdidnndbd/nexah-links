@@ -1,52 +1,29 @@
 const STATIC_EXT_RE = /\.(css|js|json|png|jpg|jpeg|svg|webp|ico|txt|xml|woff2?)$/i;
 
 function sanitizeToken(raw) {
-  try {
-    raw = decodeURIComponent(raw || "");
-  } catch (_) {}
-  return String(raw)
-    .trim()
-    .replace(/^[/@]+/, "")
-    .replace(/[.#$[\]/\s<>"'`&]/g, "")
-    .slice(0, 48);
+  try { raw = decodeURIComponent(raw || ""); } catch (_) {}
+  return String(raw).trim().replace(/^[/@]+/, "").replace(/[.#$[\]/\s<>"'`&]/g, "").slice(0, 48);
 }
 
 function getMetaForPath(pathname) {
   const segs = pathname.split("/").filter(Boolean);
   if (segs.length === 0) return null;
-
   const first = segs[0];
   if (first.startsWith("@")) {
-    const handle = sanitizeToken(first);
-    if (!handle) return null;
-    return {
-      title: `@${handle} — nexaH`,
-      desc: `افتح حساب @${handle} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.`
-    };
+    const h = sanitizeToken(first);
+    return h ? { title: `@${h} — nexaH`, desc: `افتح حساب @${h} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.` } : null;
   }
   if (first.toLowerCase() === "u" && segs.length >= 2) {
-    const handle = sanitizeToken(segs[1]);
-    if (!handle) return null;
-    return {
-      title: `@${handle} — nexaH`,
-      desc: `افتح حساب @${handle} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.`
-    };
+    const h = sanitizeToken(segs[1]);
+    return h ? { title: `@${h} — nexaH`, desc: `افتح حساب @${h} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.` } : null;
   }
   if (first.toLowerCase() === "c" && segs.length >= 2) {
-    const spaceId = sanitizeToken(segs[1]);
-    if (!spaceId) return null;
-    return {
-      title: `مساحة على nexaH`,
-      desc: `افتح مساحة ${spaceId} مباشرة داخل تطبيق nexaH أو حمّل التطبيق للأندرويد.`
-    };
+    const id = sanitizeToken(segs[1]);
+    return id ? { title: `مساحة على nexaH`, desc: `افتح مساحة ${id} مباشرة داخل تطبيق nexaH أو حمّل التطبيق للأندرويد.` } : null;
   }
   if (first.toLowerCase() === "invite" && segs.length >= 2) {
     const code = sanitizeToken(segs[1]);
-    if (!code) return null;
-    return {
-      title: `دعوة خاصة إلى nexaH`,
-      desc: `استخدم رمز الدعوة ${code} بعد تثبيت تطبيق nexaH للأندرويد.`
-    };
+    return code ? { title: `دعوة خاصة إلى nexaH`, desc: `استخدم رمز الدعوة ${code} بعد تثبيت تطبيق nexaH للأندرويد.` } : null;
   }
   return null;
 }
@@ -64,22 +41,16 @@ class AttrSetter {
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const p = url.pathname;
-
   if (p.startsWith("/api/") || p.startsWith("/.well-known/") || STATIC_EXT_RE.test(p)) {
     return context.next();
   }
-
   const meta = getMetaForPath(p);
-  if (!meta) {
-    return context.next();
-  }
+  if (!meta) return context.next();
 
   const assetRes = await context.env.ASSETS.fetch(
     new Request(new URL("/", url.origin).toString(), { method: "GET" })
   );
-  if (!assetRes.ok) {
-    return context.next();
-  }
+  if (!assetRes.ok) return context.next();
 
   const canonicalUrl = `${url.origin}${p}`;
   const ogImageUrl = `${url.origin}/og.png`;

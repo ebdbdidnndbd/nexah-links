@@ -81,7 +81,7 @@
     txt.textContent = msg;
     bar.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { bar.hidden = true; }, 2800);
+    toastTimer = setTimeout(() => { bar.hidden = true; }, 2900);
   }
 
   async function copyText(val, okMsg) {
@@ -113,17 +113,17 @@
     const btns = group.querySelectorAll(".t-dot");
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const theme = btn.getAttribute("data-theme") || "obsidian";
+        const theme = btn.getAttribute("data-theme") || "cosmic";
         target.setAttribute("data-theme", theme);
         btns.forEach((b) => b.classList.toggle("is-active", b === btn));
       });
     });
   }
 
-  function setupCardTilt(el, maxDeg) {
+  function setupTilt(el, maxDeg) {
     if (!el || prefersReducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
     let raf = null;
-    let rx = 0, ry = 0, gx = 50, gy = 18;
+    let rx = 0, ry = 0, gx = 50, gy = 20;
     const flush = () => {
       el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
       el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
@@ -142,10 +142,7 @@
       gy = ny * 100;
       if (!raf) raf = requestAnimationFrame(flush);
     });
-    const reset = () => {
-      rx = 0; ry = 0; gx = 50; gy = 18;
-      if (!raf) raf = requestAnimationFrame(flush);
-    };
+    const reset = () => { rx = 0; ry = 0; gx = 50; gy = 20; if (!raf) raf = requestAnimationFrame(flush); };
     el.addEventListener("pointerleave", reset);
     el.addEventListener("pointercancel", reset);
   }
@@ -175,27 +172,27 @@
       if (badge) badge.textContent = "ID PASS";
       if (title) title.textContent = "ملف شخصي على nexaH";
       if (handle) handle.textContent = `@${route.value}`;
-      if (desc) desc.textContent = "افتح الحساب مباشرة داخل التطبيق، أو حمّل آخر نسخة للأندرويد.";
+      if (desc) desc.textContent = "افتح الحساب مباشرة داخل التطبيق، أو حمّل أحدث نسخة للأندرويد للانضمام.";
     } else if (route.mode === "space") {
       if (badge) badge.textContent = "SPACE PASS";
-      if (title) title.textContent = "مساحة على nexaH";
+      if (title) title.textContent = "دعوة لمساحة على nexaH";
       if (handle) handle.textContent = `c/${route.value}`;
-      if (desc) desc.textContent = "افتح المساحة مباشرة داخل التطبيق، أو حمّل آخر نسخة للانضمام.";
+      if (desc) desc.textContent = "افتح المساحة مباشرة داخل التطبيق، أو حمّل أحدث نسخة للمشاركة فيها.";
     } else if (route.mode === "invite") {
       if (badge) badge.textContent = "INVITE PASS";
-      if (title) title.textContent = "دعوة إلى nexaH";
+      if (title) title.textContent = "دعوة خاصة إلى nexaH";
       if (handle) handle.textContent = route.value;
-      if (desc) desc.textContent = "افتح التطبيق لتفعيل رمز الدعوة أو ثبّت nexaH أولاً.";
+      if (desc) desc.textContent = "افتح التطبيق لتفعيل رمز الدعوة أو حمّل nexaH أولاً ثم أعد فتح الرابط.";
     }
 
     if (openBtn) {
       if (isAndroid) {
         openBtn.setAttribute("href", buildIntentUrl(route));
       } else {
-        openBtn.setAttribute("href", "/#verify");
+        openBtn.setAttribute("href", "/#install");
         openBtn.addEventListener("click", (e) => {
           e.preventDefault();
-          showToast("التطبيق متاح حالياً لأجهزة أندرويد.");
+          showToast("تطبيق nexaH متاح حالياً لأجهزة أندرويد.");
         });
       }
     }
@@ -203,38 +200,38 @@
     if (copyBtn && copyTxt) {
       const shareUrl = `${window.location.origin}${window.location.pathname}`;
       copyBtn.addEventListener("click", async () => {
-        const ok = await copyText(shareUrl, "تم نسخ الرابط.");
+        const ok = await copyText(shareUrl, "تم نسخ الرابط بنجاح.");
         if (ok) {
           copyTxt.textContent = "تم النسخ";
-          setTimeout(() => { copyTxt.textContent = "نسخ الرابط"; }, 1600);
+          setTimeout(() => { copyTxt.textContent = "نسخ الرابط"; }, 1700);
         }
       });
     }
 
     bindThemeSwitcher("passThemeSwatches", "passCard");
-    setupCardTilt(document.getElementById("passCard"), 7);
+    setupTilt(document.getElementById("passCard"), 8);
     return true;
   }
 
-  function setupPhoneSimulator() {
-    const dock = document.getElementById("simDock");
-    if (dock) {
-      const panels = {
-        chat: document.getElementById("simPanelChat"),
-        spaces: document.getElementById("simPanelSpaces"),
-        disguise: document.getElementById("simPanelDisguise"),
-        qr: document.getElementById("simPanelQr")
+  function setupPhoneTabs() {
+    const bar = document.getElementById("phoneTabs");
+    if (bar) {
+      const screens = {
+        chat: document.getElementById("screenChat"),
+        qr: document.getElementById("screenQr"),
+        disguise: document.getElementById("screenDisguise"),
+        spaces: document.getElementById("screenSpaces")
       };
-      const buttons = dock.querySelectorAll(".dock-btn");
+      const buttons = bar.querySelectorAll(".phone-tab");
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-panel");
+          const key = btn.getAttribute("data-screen");
           buttons.forEach((b) => {
             const active = b === btn;
             b.classList.toggle("is-active", active);
             b.setAttribute("aria-selected", String(active));
           });
-          Object.entries(panels).forEach(([k, node]) => {
+          Object.entries(screens).forEach(([k, node]) => {
             if (node) node.classList.toggle("is-active", k === key);
           });
         });
@@ -242,27 +239,43 @@
     }
 
     const dGrid = document.getElementById("disguiseGrid");
-    const dTile = document.getElementById("disguisePreviewTile");
-    const dIcon = document.getElementById("disguisePreviewIcon");
-    const dName = document.getElementById("disguisePreviewName");
-    const dStatus = document.getElementById("disguiseStatusText");
-    if (dGrid && dTile && dIcon && dName) {
-      const dBtns = dGrid.querySelectorAll(".d-btn");
-      dBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const icon = btn.getAttribute("data-icon") || "÷";
-          const name = btn.getAttribute("data-name") || "الحاسبة";
-          const tone = btn.getAttribute("data-tone") || "tone-calc";
+    const dIcon = document.getElementById("disguiseLiveIcon");
+    const dName = document.getElementById("disguiseLiveName");
+    if (dGrid && dIcon && dName) {
+      const tiles = dGrid.querySelectorAll(".disguise-tile");
+      tiles.forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const icon = tile.getAttribute("data-icon") || "÷";
+          const name = tile.getAttribute("data-name") || "الحاسبة";
+          const cls = tile.getAttribute("data-cls") || "d-calc";
           dIcon.textContent = icon;
+          dIcon.className = `d-ico ${cls}`;
           dName.textContent = name;
-          dTile.className = `d-live-icon ${tone}`;
-          if (dStatus) dStatus.textContent = `سيظهر التطبيق باسم «${name}» على جهازك.`;
-          dBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          tiles.forEach((t) => t.classList.toggle("active", t === tile));
         });
       });
     }
 
     bindThemeSwitcher("qrThemeSwatches", "qrMockCard");
+  }
+
+  function setupBentoSpotlight() {
+    if (prefersReducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    document.querySelectorAll(".bento-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  function setupNavScroll() {
+    const nav = document.getElementById("siteNav");
+    if (!nav) return;
+    const sync = () => nav.classList.toggle("is-scrolled", window.scrollY > 18);
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
   }
 
   function setupReel() {
@@ -289,17 +302,13 @@
     let startedAt = Date.now();
     let timer = null;
 
-    const clearT = () => {
-      if (timer) { clearTimeout(timer); timer = null; }
-    };
-
+    const clearT = () => { if (timer) { clearTimeout(timer); timer = null; } };
     const schedule = (ms) => {
       clearT();
       if (!isPlaying) return;
       startedAt = Date.now();
       timer = setTimeout(() => goTo((current + 1) % slides.length, true), ms);
     };
-
     const syncPlay = () => {
       player.classList.toggle("is-paused", !isPlaying);
       if (playLbl) playLbl.textContent = isPlaying ? "إيقاف" : "تشغيل";
@@ -358,17 +367,11 @@
     if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1, true));
     if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1, true));
 
-    // دعم السحب باليد على الموبايل
     if (stage) {
-      let sx = 0;
-      let sy = 0;
-      stage.addEventListener("pointerdown", (e) => {
-        sx = e.clientX;
-        sy = e.clientY;
-      }, { passive: true });
+      let sx = 0, sy = 0;
+      stage.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; }, { passive: true });
       stage.addEventListener("pointerup", (e) => {
-        const dx = e.clientX - sx;
-        const dy = e.clientY - sy;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
         if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) {
           if (dx < 0) goTo(current + 1, true);
           else goTo(current - 1, true);
@@ -418,7 +421,7 @@
         }
       });
     };
-    bind("copyCertShaBtn", "certShaVal", "تم نسخ بصمة شهادة التوقيع.");
+    bind("copyCertShaBtn", "certShaVal", "تم نسخ بصمة شهادة التوقيع الرسمية.");
     bind("copyApkShaBtn", "apkShaVal", "تم نسخ بصمة ملف APK.");
   }
 
@@ -432,7 +435,7 @@
     }
 
     const liveEl = document.getElementById("liveVersionText");
-    if (liveEl) liveEl.textContent = `الإصدار ${ver} · بناء Native خفيف للأندرويد`;
+    if (liveEl) liveEl.textContent = `الإصدار الرسمي ${ver} متاح الآن`;
 
     const setTxt = (id, v) => {
       const el = document.getElementById(id);
@@ -440,7 +443,6 @@
     };
     setTxt("releaseVersionVal", ver);
     setTxt("stickyVersion", ver);
-    setTxt("ctaDownloadMeta", ver);
     setTxt("heroDownloadMeta", size);
     setTxt("releaseSizeVal", size);
     setTxt("stickySize", size);
@@ -480,14 +482,11 @@
   }
 
   async function hydrateLatestRelease() {
-    // 1. الأولوية لكاش Cloudflare Edge السريع
     const edgeData = await fetchJsonTimed(EDGE_RELEASE_API, { Accept: "application/json" }, 4500);
     if (edgeData && edgeData.version) {
       applyReleaseData(edgeData);
       if (!edgeData.fallback) return;
     }
-
-    // 2. بديل احتياطي مباشر من GitHub API
     const gh = await fetchJsonTimed(GITHUB_RELEASE_API, { Accept: "application/vnd.github+json" }, 4500);
     if (!gh) return;
     const assets = Array.isArray(gh.assets) ? gh.assets : [];
@@ -505,15 +504,18 @@
 
   const isPassMode = applyRouteUI(parseRoute(window.location.pathname || "/"));
   if (!isPassMode) {
-    setupPhoneSimulator();
+    setupPhoneTabs();
     setupReel();
     setupStickyBar(false);
+    setupTilt(document.getElementById("phoneMockup"), 7);
+    setupBentoSpotlight();
   }
+  setupNavScroll();
   setupDownloadLinks();
   setupCopyButtons();
   hydrateLatestRelease();
 
   if (window.location.search.includes("not_installed=1")) {
-    showToast("التطبيق غير مثبّت بعد — اضغط تحميل للبدء.");
+    showToast("التطبيق غير مثبّت بعد — اضغط «تحميل أحدث نسخة» للبدء.");
   }
 })();

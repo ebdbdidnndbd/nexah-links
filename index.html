@@ -3,401 +3,349 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070709" />
-  <title>nexaH — مساحتك الخاصة للأندرويد</title>
-  <meta name="description" content="حمّل nexaH للأندرويد: تطبيق Native سريع يجمع التمويه الفعلي لـ 7 تطبيقات نظام، تشفير AES-GCM، منع لقطات الشاشة، بطاقة هوية 3D QR، وقنوات ومساحات." />
+  <meta name="theme-color" content="#04050C" />
+  <title>nexaH • تواصل بلا ضجيج — خصوصية وهوية بمستوى آخر</title>
+  <meta name="description" content="حمّل تطبيق nexaH الرسمي للأندرويد: دردشة مشفّرة، تمويه فعلي لـ 7 تطبيقات نظام، بطاقات هوية 3D QR، قنوات ومساحات، وتحديثات تلقائية OTA." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="nexaH" />
-  <meta property="og:title" content="nexaH — مساحتك الخاصة للأندرويد" />
-  <meta property="og:description" content="تمويه فعلي لـ 7 تطبيقات نظام، تشفير AES-GCM، بطاقة هوية 3D QR، وروابط موثّقة تفتح داخل التطبيق مباشرة." />
+  <meta property="og:title" content="nexaH • تواصل بلا ضجيج — تحميل التطبيق للأندرويد" />
+  <meta property="og:description" content="دردشة مشفّرة، تمويه فعلي للأيقونة والاسم، بطاقات هوية 3D QR، وروابط موثّقة تفتح داخل التطبيق مباشرة." />
   <meta property="og:url" content="https://nexa-h.pages.dev/" />
   <meta property="og:image" content="https://nexa-h.pages.dev/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="nexaH — Private Messenger for Android" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="nexaH — مساحتك الخاصة للأندرويد" />
-  <meta name="twitter:description" content="تمويه فعلي لـ 7 تطبيقات نظام، تشفير AES-GCM، بطاقة هوية 3D QR، وروابط موثّقة تفتح داخل التطبيق مباشرة." />
+  <meta name="twitter:title" content="nexaH • تواصل بلا ضجيج — تحميل التطبيق للأندرويد" />
+  <meta name="twitter:description" content="دردشة مشفّرة، تمويه فعلي للأيقونة والاسم، بطاقات هوية 3D QR، وروابط موثّقة تفتح داخل التطبيق مباشرة." />
   <meta name="twitter:image" content="https://nexa-h.pages.dev/og.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="bg-grain" aria-hidden="true"></div>
-  <div class="bg-stage" aria-hidden="true"></div>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <!-- الشريط الزجاجي العائم على شكل كبسولة -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
       <a href="/" class="brand" aria-label="nexaH الرئيسية">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 128 128" width="28" height="28">
-            <rect width="128" height="128" rx="30" fill="#101219"/>
-            <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="#8FA8FF" stroke-opacity="0.48" stroke-width="5"/>
-            <path d="M35 83V52m0 8c4-8 19-10 21 3v20" fill="none" stroke="#F5F6F8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M74 44v39M96 44v39M74 63h22" fill="none" stroke="#8FA8FF" stroke-width="10" stroke-linecap="round"/>
+          <svg viewBox="0 0 128 128" width="32" height="32">
+            <defs>
+              <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="34" fill="#101228"/>
+            <rect x="4" y="4" width="120" height="120" rx="30" fill="none" stroke="url(#navLogoGrad)" stroke-width="6"/>
+            <text x="64" y="82" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="52" fill="#FFFFFF">nH</text>
           </svg>
         </span>
-        <span class="brand-word" dir="ltr">nexa<span class="brand-accent">H</span></span>
+        <span class="brand-name"><bdi dir="ltr">nexaH</bdi></span>
       </a>
 
-      <nav class="nav" aria-label="أقسام الصفحة">
-        <a href="#experience">التجربة</a>
-        <a href="#walkthrough">جولة سريعة</a>
-        <a href="#features">الأمان والمزايا</a>
-        <a href="#compare">المقارنة</a>
-        <a href="#verify">التحقق</a>
+      <nav class="nav-links" aria-label="روابط الصفحة">
+        <a href="#walkthrough">العرض</a>
+        <a href="#features">المميزات</a>
+        <a href="#install">التثبيت</a>
+        <a href="#security">الأمان</a>
       </nav>
 
-      <a href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" class="btn-top" data-download-link>
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <a href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" class="nav-cta" data-download-link>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
         <span>تحميل</span>
       </a>
     </div>
   </header>
 
   <main>
-    <!-- وضع الرابط العميق (/@handle أو /c/spaceId أو /invite/code) -->
-    <section id="heroPass" class="pass-section" hidden>
-      <div class="container pass-wrap">
+    <!-- وضع الرابط العميق: /@handle أو /c/spaceId أو /invite/code -->
+    <section id="heroPass" class="hero-pass-section" hidden>
+      <div class="container hero-pass-container">
         <div class="pass-stage">
-          <article id="passCard" class="pass-card" data-theme="obsidian">
-            <div class="pass-glare" aria-hidden="true"></div>
-            <div class="pass-head">
-              <span class="brand-word" dir="ltr">nexa<span class="brand-accent">H</span></span>
-              <span id="passTypeBadge" class="tag-mono" dir="ltr">ID PASS</span>
+          <article id="passCard" class="pass-card tilt-card" data-theme="cosmic">
+            <div class="pass-foil" aria-hidden="true"></div>
+            <div class="pass-top">
+              <span class="pass-wordmark"><bdi dir="ltr">nexaH</bdi></span>
+              <span id="passTypeBadge" class="pass-badge" dir="ltr">ID PASS</span>
             </div>
 
             <div class="pass-avatar-ring">
-              <div id="passAvatarLetter" class="pass-monogram" aria-hidden="true">H</div>
+              <div id="passAvatarLetter" class="pass-avatar">H</div>
             </div>
 
             <h1 id="passTitle" class="pass-title">ملف شخصي على <bdi dir="ltr">nexaH</bdi></h1>
             <p class="pass-handle"><bdi id="passHandle" dir="ltr">@H</bdi></p>
-            <p id="passSubtitle" class="pass-desc">افتح الحساب مباشرة داخل التطبيق، أو حمّل آخر نسخة للأندرويد.</p>
+            <p id="passSubtitle" class="pass-subtitle">افتح الحساب مباشرة داخل التطبيق، أو حمّل أحدث نسخة للأندرويد للانضمام.</p>
 
-            <div id="passThemeSwatches" class="theme-dots" role="group" aria-label="ثيم بطاقة الهوية">
-              <button type="button" class="t-dot is-active" data-theme="obsidian" title="أوبسيديان" aria-label="ثيم أوبسيديان"></button>
-              <button type="button" class="t-dot" data-theme="sapphire" title="ياقوت" aria-label="ثيم ياقوت"></button>
-              <button type="button" class="t-dot" data-theme="emerald" title="زمرد" aria-label="ثيم زمرد"></button>
-              <button type="button" class="t-dot" data-theme="titanium" title="تيتانيوم" aria-label="ثيم تيتانيوم"></button>
+            <div id="passThemeSwatches" class="theme-dots" role="group" aria-label="ألوان البطاقة">
+              <button type="button" class="t-dot is-active" data-theme="cosmic" aria-label="ثيم كوني"></button>
+              <button type="button" class="t-dot" data-theme="sapphire" aria-label="ثيم ياقوت"></button>
+              <button type="button" class="t-dot" data-theme="emerald" aria-label="ثيم زمرد"></button>
+              <button type="button" class="t-dot" data-theme="obsidian" aria-label="ثيم تيتانيوم"></button>
             </div>
 
             <div class="pass-actions">
               <a id="openAppBtn" href="mynotex://open" class="btn btn-primary btn-block">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                </svg>
                 <span>فتح داخل تطبيق <bdi dir="ltr">nexaH</bdi></span>
               </a>
-              <a id="passDownloadBtn" href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" class="btn btn-outline btn-block" data-download-link>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-                <span>تحميل النسخة (<bdi dir="ltr">APK</bdi>)</span>
+
+              <a id="passDownloadBtn" href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" class="btn btn-glass btn-block" data-download-link>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span>تحميل أحدث نسخة (<bdi dir="ltr">APK</bdi>)</span>
               </a>
             </div>
 
             <div class="apk-notice notice-compact" role="note">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
               <p>إن ظهر تنبيه كروم «قد يكون هذا الملف ضارًا» اضغط <strong>التنزيل على أي حال</strong> — التنبيه افتراضي خارج المتجر.</p>
             </div>
 
-            <div class="pass-foot">
-              <button id="copyLinkBtn" type="button" class="link-btn"><span id="copyLinkText">نسخ الرابط</span></button>
-              <span class="dot-sep" aria-hidden="true">·</span>
-              <a href="/" class="link-btn">استكشف التطبيق</a>
+            <div class="pass-footer-row">
+              <button id="copyLinkBtn" type="button" class="mini-pill-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copyLinkText">نسخ الرابط</span>
+              </button>
+              <a href="/" class="mini-pill-btn">استكشف التطبيق</a>
             </div>
           </article>
         </div>
-        <p class="pass-under-hint">بعد التثبيت، أعد الضغط على الرابط ليُفتح مباشرة داخل <bdi dir="ltr">nexaH</bdi> بدون صفحة متصفح وسيطة.</p>
+        <p class="pass-hint">بعد تثبيت التطبيق، أعد الضغط على الرابط ليُفتح مباشرة داخل <bdi dir="ltr">nexaH</bdi>.</p>
       </div>
     </section>
 
-    <!-- الصفحة الرئيسية الكاملة -->
+    <!-- الصفحة الرئيسية -->
     <div id="heroLanding">
-      <!-- الهيرو + محاكي الهاتف الحي -->
-      <section id="experience" class="hero">
+      <!-- الهيرو الفخم + مجسّم الهاتف التفاعلي -->
+      <section class="hero-section">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div class="version-chip">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span id="liveVersionText">الإصدار <bdi dir="ltr">v4.7.1</bdi> · بناء <bdi dir="ltr">Native</bdi> خفيف للأندرويد</span>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="liveVersionText">الإصدار الرسمي <bdi dir="ltr">v4.7.1</bdi> متاح الآن</span>
             </div>
 
             <h1 class="hero-title">
-              مساحتك الخاصة —<br />
-              تظهر وقت ما تريد،<br />
-              <span class="title-muted">وتختفي بنقرة واحدة.</span>
+              تواصل بلا ضجيج.<br />
+              <span class="gradient-text">خصوصية وهوية بمستوى آخر.</span>
             </h1>
 
-            <p class="hero-lead">
-              تطبيق أندرويد مبني بـ <bdi dir="ltr">Kotlin</bdi> أصلي يجمع المحادثات المشفّرة، تمويهاً فعلياً لـ 7 تطبيقات نظام، بطاقة هوية <span class="nowrap" dir="ltr">3D&nbsp;QR</span>، وقنوات ومساحات حقيقية — بواجهة داكنة سريعة وبصمة موقّعة رسمياً.
+            <p class="hero-desc">
+              تجربة أندرويد مبنية بعناية تجمع الدردشة السريعة، القنوات والمساحات، بطاقات الهوية <span class="nowrap" dir="ltr">3D&nbsp;QR</span>، ونظام التمويه الذكي — داخل واجهة داكنة فائقة السلاسة.
             </p>
 
-            <div class="hero-actions" id="heroCtaTrigger">
+            <div class="hero-cta-row" id="heroCtaTrigger">
               <a id="heroDownloadBtn" href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" class="btn btn-primary btn-lg" data-download-link>
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
                 <span>تحميل <bdi dir="ltr">nexaH</bdi> للأندرويد</span>
                 <span id="heroDownloadMeta" class="btn-meta" dir="ltr">6.5 MB</span>
               </a>
 
-              <a href="#walkthrough" class="btn btn-outline btn-lg">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                <span>شاهد الجولة</span>
-              </a>
+              <a href="#features" class="btn btn-glass btn-lg">استكشف المميزات</a>
+            </div>
+
+            <div class="hero-trust-row">
+              <span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                تحقق <span class="nowrap" dir="ltr">SHA-256</span> رسمي
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                تحديثات تلقائية <bdi dir="ltr">OTA</bdi>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                أندرويد <bdi dir="ltr">8.0+</bdi>
+              </span>
             </div>
 
             <div class="apk-notice" role="note">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
               <p>
-                <strong>تنبيه تحميل:</strong> يعرض <bdi dir="ltr">Chrome</bdi> رسالة «قد يكون هذا الملف ضارًا» لأي ملف <bdi dir="ltr">APK</bdi> من خارج <bdi dir="ltr">Google&nbsp;Play</bdi>. اضغط <strong>«التنزيل على أي حال»</strong> وطابق بصمة الملف من <a href="#verify">قسم التحقق الرسمي</a>.
+                <strong>تنبيه تحميل:</strong> لأن الملف خارج <bdi dir="ltr">Google&nbsp;Play</bdi> قد يعرض <bdi dir="ltr">Chrome</bdi> رسالة «قد يكون هذا الملف ضارًا». اضغط <strong>«التنزيل على أي حال»</strong> وطابق البصمة من <a href="#security">قسم التحقق الرسمي</a>.
               </p>
             </div>
-
-            <dl class="hero-metrics" aria-label="أبرز المواصفات">
-              <div>
-                <dt>أوضاع التمويه</dt>
-                <dd>7 تطبيقات</dd>
-              </div>
-              <div>
-                <dt>التشفير</dt>
-                <dd dir="ltr">AES-GCM</dd>
-              </div>
-              <div>
-                <dt>البناء</dt>
-                <dd dir="ltr">Kotlin</dd>
-              </div>
-              <div>
-                <dt>التوافق</dt>
-                <dd dir="ltr">Android 8+</dd>
-              </div>
-            </dl>
           </div>
 
-          <!-- محاكي هاتف حي وتفاعلي -->
-          <div class="phone-col" aria-label="محاكي تفاعلي لتطبيق nexaH">
-            <div class="phone-shell">
-              <div class="phone-status" aria-hidden="true">
-                <span class="p-time" dir="ltr">9:41</span>
-                <span class="p-island"></span>
-                <span class="p-icons">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </span>
-              </div>
+          <!-- مجسّم الهاتف 3D التفاعلي -->
+          <div class="phone-showcase">
+            <div class="phone-glow" aria-hidden="true"></div>
+            <div id="phoneMockup" class="phone-frame tilt-card">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-topbar">
+                  <span class="phone-logo"><bdi dir="ltr">nexaH</bdi></span>
+                  <span class="phone-sec-badge">
+                    <span class="phone-status-dot" aria-hidden="true"></span>
+                    <span>مشفّر</span>
+                  </span>
+                </div>
 
-              <div class="phone-header">
-                <span class="phone-brand" dir="ltr">nexa<span class="brand-accent">H</span></span>
-                <span class="enc-badge">
-                  <span class="enc-dot" aria-hidden="true"></span>
-                  <span>مشفّر</span>
-                </span>
-              </div>
-
-              <div class="phone-body">
-                <!-- شاشة 1: الدردشة -->
-                <div id="simPanelChat" class="sim-panel is-active">
-                  <div class="sim-stories" aria-label="القصص">
-                    <div class="s-ring ring-blue"><span class="s-av">H</span><small>@H</small></div>
-                    <div class="s-ring ring-em"><span class="s-av">ق</span><small>رسمي</small></div>
-                    <div class="s-ring ring-sl"><span class="s-av">م</span><small>مساحة</small></div>
-                    <div class="s-ring ring-sl"><span class="s-av">ن</span><small>ملاحظة</small></div>
+                <!-- شاشة 1: الدردشات والقصص -->
+                <div id="screenChat" class="mock-screen is-active">
+                  <div class="mock-stories">
+                    <div class="mock-story ring-a"><span>H</span></div>
+                    <div class="mock-story ring-b"><span>ق</span></div>
+                    <div class="mock-story ring-c"><span>م</span></div>
+                    <div class="mock-story ring-a"><span>س</span></div>
                   </div>
-
-                  <div class="sim-chat-list">
-                    <div class="sim-row sim-pinned">
-                      <span class="sim-av av-blue">H</span>
-                      <div class="sim-row-main">
-                        <div class="sim-row-top">
-                          <strong dir="ltr">@H</strong>
-                          <span class="sim-vtick" aria-label="موثّق">✓</span>
-                          <span class="sim-time">الآن</span>
-                        </div>
-                        <p>تحديث <bdi dir="ltr">v4.7.1</bdi> جاهز مع ربط <bdi dir="ltr">App Links</bdi></p>
-                      </div>
-                      <span class="sim-unread" dir="ltr">2</span>
+                  <div class="mock-chat-item is-featured">
+                    <div class="mock-avatar grad-1">H</div>
+                    <div class="mock-chat-info">
+                      <strong><bdi dir="ltr">@H</bdi> <span class="v-dot">✓</span></strong>
+                      <span>تحديث <bdi dir="ltr">v4.7.1</bdi> وصل مع بطاقة <bdi dir="ltr">3D</bdi></span>
                     </div>
-
-                    <div class="sim-row">
-                      <span class="sim-av av-em">ق</span>
-                      <div class="sim-row-main">
-                        <div class="sim-row-top">
-                          <strong>قناة التحديثات</strong>
-                          <span class="sim-time">5د</span>
-                        </div>
-                        <p>بصمة الشهادة مفعّلة على الدومين الجديد</p>
-                      </div>
-                    </div>
-
-                    <div class="sim-row">
-                      <span class="sim-av av-dark">م</span>
-                      <div class="sim-row-main">
-                        <div class="sim-row-top">
-                          <strong>المساحة الخاصة</strong>
-                          <span class="sim-time">18د</span>
-                        </div>
-                        <p>تم تفعيل منع لقطات الشاشة تلقائياً</p>
-                      </div>
-                    </div>
+                    <span class="mock-badge" dir="ltr">2</span>
                   </div>
-
-                  <div class="sim-shield-bar">
+                  <div class="mock-chat-item">
+                    <div class="mock-avatar grad-2">ق</div>
+                    <div class="mock-chat-info">
+                      <strong>قناة الأخبار الرسمية</strong>
+                      <span>ميزة الروابط المباشرة مفعّلة الآن</span>
+                    </div>
+                    <span class="mock-time">الآن</span>
+                  </div>
+                  <div class="mock-chat-item">
+                    <div class="mock-avatar grad-3">م</div>
+                    <div class="mock-chat-info">
+                      <strong>مساحة المبدعين</strong>
+                      <span>شارك رابطك مباشرة بضغطة وحدة</span>
+                    </div>
+                    <span class="mock-time">5د</span>
+                  </div>
+                  <div class="mock-shield-pill">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <span><bdi dir="ltr">FLAG_SECURE</bdi> · القفل بالبصمة جاهز</span>
+                    <span><bdi dir="ltr">FLAG_SECURE</bdi> · القفل بالبصمة مفعّل</span>
                   </div>
                 </div>
 
-                <!-- شاشة 2: المساحات والقنوات -->
-                <div id="simPanelSpaces" class="sim-panel">
-                  <div class="sim-space-card">
-                    <div class="sim-space-top">
-                      <span class="sim-av av-blue">nH</span>
-                      <div>
-                        <div class="sim-row-top">
-                          <strong>قناة <bdi dir="ltr">nexaH</bdi> الرسمية</strong>
-                          <span class="sim-vtick">✓</span>
-                        </div>
-                        <small dir="ltr">nexa-h.pages.dev/c/nexah</small>
-                      </div>
+                <!-- شاشة 2: بطاقة 3D QR مع 4 ثيمات -->
+                <div id="screenQr" class="mock-screen">
+                  <div id="qrMockCard" class="mini-qr-card" data-theme="cosmic">
+                    <div class="mini-qr-head">
+                      <span><bdi dir="ltr">nexaH</bdi></span>
+                      <span class="mini-qr-tag" dir="ltr">ID PASS</span>
                     </div>
-                    <p>الإعلانات والتحديثات المباشرة وإصدارات التطبيق الموقّعة.</p>
-                    <div class="sim-space-meta">
-                      <span>موثّقة يدوياً</span>
-                      <span>رابط مباشر</span>
+                    <div class="mini-qr-avatar">H</div>
+                    <div class="mini-qr-handle" dir="ltr">@H</div>
+                    <div class="mini-qr-grid" aria-label="معاينة بطاقة QR">
+                      <span class="qr-sq finder f-tl"></span>
+                      <span class="qr-sq finder f-tr"></span>
+                      <span class="qr-sq finder f-bl"></span>
+                      <span class="qr-center">nH</span>
+                      <div class="qr-dots" aria-hidden="true"></div>
+                      <span class="qr-scan-line" aria-hidden="true"></span>
                     </div>
+                    <div class="mini-qr-url" dir="ltr">nexa-h.pages.dev/@H</div>
                   </div>
-
-                  <div class="sim-space-card">
-                    <div class="sim-space-top">
-                      <span class="sim-av av-em">ك</span>
-                      <div>
-                        <div class="sim-row-top">
-                          <strong>مساحة النقاش والتقنية</strong>
-                        </div>
-                        <small dir="ltr">c/builders</small>
-                      </div>
-                    </div>
-                    <p>مشاركة المنشورات والملفات والصور داخل مجتمع خاص وسريع.</p>
-                    <div class="sim-space-meta">
-                      <span>قصص يومية</span>
-                      <span>مساحة جماعية</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- شاشة 3: تجربة التمويه الحي (اضغط على أي تطبيق!) -->
-                <div id="simPanelDisguise" class="sim-panel">
-                  <div class="disguise-live-box">
-                    <div id="disguisePreviewTile" class="d-live-icon tone-calc">
-                      <span id="disguisePreviewIcon">÷</span>
-                    </div>
-                    <div class="d-live-meta">
-                      <small>المظهر على الشاشة الرئيسية</small>
-                      <strong id="disguisePreviewName">الحاسبة</strong>
-                    </div>
-                    <span class="d-live-pill">نشط</span>
-                  </div>
-
-                  <p class="sim-hint">اضغط أي أيقونة لتجربة التحوّل فوراً:</p>
-
-                  <div id="disguiseGrid" class="d-grid" role="group" aria-label="أوضاع التمويه">
-                    <button type="button" class="d-btn is-active" data-icon="÷" data-name="الحاسبة" data-tone="tone-calc">
-                      <span class="d-mini tone-calc">÷</span>
-                      <span>الحاسبة</span>
-                    </button>
-                    <button type="button" class="d-btn" data-icon="≡" data-name="مفكرة السادس" data-tone="tone-notes">
-                      <span class="d-mini tone-notes">≡</span>
-                      <span>مفكرة السادس</span>
-                    </button>
-                    <button type="button" class="d-btn" data-icon="A" data-name="المترجم" data-tone="tone-trans">
-                      <span class="d-mini tone-trans">A</span>
-                      <span>المترجم</span>
-                    </button>
-                    <button type="button" class="d-btn" data-icon="▤" data-name="مدير الملفات" data-tone="tone-files">
-                      <span class="d-mini tone-files">▤</span>
-                      <span>الملفات</span>
-                    </button>
-                    <button type="button" class="d-btn" data-icon="☀" data-name="الطقس" data-tone="tone-weather">
-                      <span class="d-mini tone-weather">☀</span>
-                      <span>الطقس</span>
-                    </button>
-                    <button type="button" class="d-btn" data-icon="31" data-name="التقويم" data-tone="tone-cal">
-                      <span class="d-mini tone-cal">31</span>
-                      <span>التقويم</span>
-                    </button>
-                    <button type="button" class="d-btn d-btn-wide" data-icon="◷" data-name="الساعة" data-tone="tone-clock">
-                      <span class="d-mini tone-clock">◷</span>
-                      <span>الساعة · إخفاء تلقائي عند الخروج</span>
-                    </button>
-                  </div>
-
-                  <p id="disguiseStatusText" class="d-foot">الروابط العميقة تبقى محجوزة خلف القفل.</p>
-                </div>
-
-                <!-- شاشة 4: بطاقة الهوية 3D QR -->
-                <div id="simPanelQr" class="sim-panel">
-                  <div id="qrMockCard" class="mini-id-card" data-theme="obsidian">
-                    <div class="mini-id-top">
-                      <span dir="ltr">nexaH</span>
-                      <span class="tag-mono" dir="ltr">ID PASS</span>
-                    </div>
-                    <div class="mini-id-user">
-                      <span class="sim-av av-blue">H</span>
-                      <div>
-                        <strong>الحساب الرسمي</strong>
-                        <small dir="ltr">@H</small>
-                      </div>
-                    </div>
-                    <div class="mini-qr-stage" aria-label="رمز QR">
-                      <div class="qr-matrix" aria-hidden="true">
-                        <span class="qr-eye tl"></span>
-                        <span class="qr-eye tr"></span>
-                        <span class="qr-eye bl"></span>
-                        <span class="qr-mark">nH</span>
-                      </div>
-                      <span class="qr-beam" aria-hidden="true"></span>
-                    </div>
-                    <p class="mini-id-url" dir="ltr">nexa-h.pages.dev/@H</p>
-                  </div>
-
-                  <div id="qrThemeSwatches" class="theme-dots" role="group" aria-label="ثيمات بطاقة الهوية">
-                    <button type="button" class="t-dot is-active" data-theme="obsidian" aria-label="ثيم أوبسيديان"></button>
+                  <div id="qrThemeSwatches" class="theme-dots compact-dots" role="group" aria-label="ثيمات البطاقة">
+                    <button type="button" class="t-dot is-active" data-theme="cosmic" aria-label="ثيم كوني"></button>
                     <button type="button" class="t-dot" data-theme="sapphire" aria-label="ثيم ياقوت"></button>
                     <button type="button" class="t-dot" data-theme="emerald" aria-label="ثيم زمرد"></button>
-                    <button type="button" class="t-dot" data-theme="titanium" aria-label="ثيم تيتانيوم"></button>
+                    <button type="button" class="t-dot" data-theme="obsidian" aria-label="ثيم تيتانيوم"></button>
                   </div>
                 </div>
-              </div>
 
-              <!-- شريط التنقل السفلي -->
-              <div id="simDock" class="phone-dock" role="tablist" aria-label="معاينة أقسام التطبيق">
-                <button type="button" class="dock-btn is-active" data-panel="chat" role="tab" aria-selected="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                  <span>الدردشة</span>
-                </button>
-                <button type="button" class="dock-btn" data-panel="spaces" role="tab" aria-selected="false">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                  <span>المساحات</span>
-                </button>
-                <button type="button" class="dock-btn" data-panel="disguise" role="tab" aria-selected="false">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  <span>التمويه</span>
-                </button>
-                <button type="button" class="dock-btn" data-panel="qr" role="tab" aria-selected="false">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v2h-3z"/></svg>
-                  <span>الهوية</span>
-                </button>
+                <!-- شاشة 3: نظام التمويه الذكي (7 أوضاع تفاعلية!) -->
+                <div id="screenDisguise" class="mock-screen">
+                  <div class="d-live-bar">
+                    <span id="disguiseLiveIcon" class="d-ico d-calc">÷</span>
+                    <div class="d-live-text">
+                      <small>يظهر على هاتفك باسم</small>
+                      <strong id="disguiseLiveName">الحاسبة</strong>
+                    </div>
+                    <span class="d-live-tag">نشط</span>
+                  </div>
+                  <div id="disguiseGrid" class="mock-disguise-grid" role="group" aria-label="أوضاع التمويه">
+                    <button type="button" class="disguise-tile active" data-icon="÷" data-name="الحاسبة" data-cls="d-calc">
+                      <span class="d-ico d-calc">÷</span><small>الحاسبة</small>
+                    </button>
+                    <button type="button" class="disguise-tile" data-icon="≡" data-name="مفكرة السادس" data-cls="d-notes">
+                      <span class="d-ico d-notes">≡</span><small>المفكرة</small>
+                    </button>
+                    <button type="button" class="disguise-tile" data-icon="A" data-name="المترجم" data-cls="d-trans">
+                      <span class="d-ico d-trans">A</span><small>المترجم</small>
+                    </button>
+                    <button type="button" class="disguise-tile" data-icon="▤" data-name="مدير الملفات" data-cls="d-files">
+                      <span class="d-ico d-files">▤</span><small>الملفات</small>
+                    </button>
+                    <button type="button" class="disguise-tile" data-icon="☀" data-name="الطقس" data-cls="d-weather">
+                      <span class="d-ico d-weather">☀</span><small>الطقس</small>
+                    </button>
+                    <button type="button" class="disguise-tile" data-icon="31" data-name="التقويم" data-cls="d-cal">
+                      <span class="d-ico d-cal">31</span><small>التقويم</small>
+                    </button>
+                    <button type="button" class="disguise-tile d-span-3" data-icon="◷" data-name="الساعة" data-cls="d-clock">
+                      <span class="d-ico d-clock">◷</span><small>الساعة · إخفاء تلقائي عند الخروج</small>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- شاشة 4: المساحات والقنوات -->
+                <div id="screenSpaces" class="mock-screen">
+                  <div class="mock-space-card">
+                    <div class="ms-head">
+                      <div class="mock-avatar grad-1">nH</div>
+                      <div>
+                        <strong>قناة <bdi dir="ltr">nexaH</bdi> الرسمية <span class="v-dot">✓</span></strong>
+                        <small dir="ltr">c/nexah</small>
+                      </div>
+                    </div>
+                    <p>الإعلانات والتحديثات الموقّعة مباشرة من فريق التطوير.</p>
+                    <span class="ms-pill">موثّقة يدوياً · رابط مباشر</span>
+                  </div>
+                  <div class="mock-space-card">
+                    <div class="ms-head">
+                      <div class="mock-avatar grad-2">م</div>
+                      <div>
+                        <strong>مساحة المبدعين</strong>
+                        <small dir="ltr">c/creators</small>
+                      </div>
+                    </div>
+                    <p>منشورات، وسائط، وقصص يومية ضمن مجتمع خاص وسريع.</p>
+                    <span class="ms-pill">مساحة جماعية</span>
+                  </div>
+                </div>
+
+                <div class="phone-tabbar" id="phoneTabs" role="tablist" aria-label="معاينة شاشات التطبيق">
+                  <button type="button" class="phone-tab is-active" data-screen="chat" role="tab" aria-selected="true">الدردشة</button>
+                  <button type="button" class="phone-tab" data-screen="qr" role="tab" aria-selected="false">بطاقة 3D</button>
+                  <button type="button" class="phone-tab" data-screen="disguise" role="tab" aria-selected="false">التمويه</button>
+                  <button type="button" class="phone-tab" data-screen="spaces" role="tab" aria-selected="false">المساحات</button>
+                </div>
               </div>
             </div>
-            <p class="phone-caption">معاينة تفاعلية حقيقية — جرّب التنقل والتمويه والثيمات</p>
+            <p class="phone-caption">معاينة تفاعلية حقيقية — جرّب التمويه وثيمات البطاقة</p>
           </div>
         </div>
       </section>
 
-      <!-- جولة مصوّرة بنمط الفيديو (مع دعم السحب باليد وأسهم RTL مضبوطة) -->
+      <!-- جولة مصوّرة تفاعلية بنمط الفيديو (0 KB فيديو) -->
       <section id="walkthrough" class="section">
         <div class="container">
           <div class="section-head">
-            <span class="kicker">جولة مصوّرة · <span id="reelCounter">المشهد 1 من 5</span></span>
-            <h2>كيف يعمل <bdi dir="ltr">nexaH</bdi> خلال 25 ثانية</h2>
-            <p>اسحب يميناً أو يساراً للتنقل بين المشاهد، أو اضغط إيقاف مؤقت لقراءة التفاصيل.</p>
+            <span class="section-kicker">جولة مصوّرة · <span id="reelCounter">المشهد 1 من 5</span></span>
+            <h2 class="section-title">شاهد كيف يعمل <bdi dir="ltr">nexaH</bdi> داخل جهازك</h2>
+            <p class="section-desc">عرض فائق الخفة بدون تحميل فيديو — اسحب بإصبعك للتنقل أو اضغط إيقاف مؤقت.</p>
           </div>
 
           <div id="reelPlayer" class="reel-layout">
@@ -410,7 +358,6 @@
                   <span class="seg"><span class="seg-fill"></span></span>
                   <span class="seg"><span class="seg-fill"></span></span>
                 </div>
-
                 <div class="reel-controls">
                   <span class="reel-tag" dir="ltr">nexaH · Demo</span>
                   <div class="reel-btns">
@@ -462,7 +409,7 @@
                       <span class="chip-mono ok" dir="ltr">FLAG_SECURE</span>
                     </div>
                     <div class="chat-sim">
-                      <div class="bubble in">وصلتك التفاصيل؟</div>
+                      <div class="bubble in">وصل الملف؟</div>
                       <div class="bubble out">اي، البيانات مشفّرة بالكامل على الجهاز.</div>
                       <div class="shield-banner">
                         <strong>تم حجب لقطة الشاشة</strong>
@@ -475,21 +422,20 @@
                 <!-- مشهد 3 -->
                 <div class="reel-slide" data-index="2">
                   <div class="scene-box scene-center">
-                    <div class="mini-id-card reel-id" data-theme="sapphire">
-                      <div class="mini-id-top">
-                        <span dir="ltr">nexaH</span>
-                        <span class="tag-mono" dir="ltr">ID PASS</span>
+                    <div class="mini-qr-card reel-id" data-theme="sapphire">
+                      <div class="mini-qr-head">
+                        <span><bdi dir="ltr">nexaH</bdi></span>
+                        <span class="mini-qr-tag" dir="ltr">ID PASS</span>
                       </div>
-                      <div class="mini-qr-stage compact">
-                        <div class="qr-matrix" aria-hidden="true">
-                          <span class="qr-eye tl"></span>
-                          <span class="qr-eye tr"></span>
-                          <span class="qr-eye bl"></span>
-                          <span class="qr-mark">nH</span>
-                        </div>
-                        <span class="qr-beam" aria-hidden="true"></span>
+                      <div class="mini-qr-grid compact">
+                        <span class="qr-sq finder f-tl"></span>
+                        <span class="qr-sq finder f-tr"></span>
+                        <span class="qr-sq finder f-bl"></span>
+                        <span class="qr-center">nH</span>
+                        <div class="qr-dots" aria-hidden="true"></div>
+                        <span class="qr-scan-line" aria-hidden="true"></span>
                       </div>
-                      <p class="mini-id-url" dir="ltr">nexa-h.pages.dev/@H</p>
+                      <div class="mini-qr-url" dir="ltr">nexa-h.pages.dev/@H</div>
                     </div>
                   </div>
                 </div>
@@ -501,15 +447,15 @@
                     <div class="flow-pill" dir="ltr">nexa-h.pages.dev/@H</div>
                     <div class="flow-check">
                       <span class="ok-dot"></span>
-                      <span>التحقق من <bdi dir="ltr">assetlinks.json</bdi> · مطابقة <bdi dir="ltr">SHA-256</bdi></span>
+                      <span>التحقق من <bdi dir="ltr">assetlinks.json</bdi> · مطابقة <span class="nowrap" dir="ltr">SHA-256</span></span>
                     </div>
                     <div class="flow-dest">
-                      <span class="sim-av av-blue">H</span>
+                      <div class="mock-avatar grad-1">H</div>
                       <div class="flow-dest-text">
                         <strong>يُفتح مباشرة داخل <bdi dir="ltr">nexaH</bdi></strong>
-                        <small>بدون المرور بمتصفح وسيط</small>
+                        <small>بدون الوقوف بصفحة متصفح وسيطة</small>
                       </div>
-                      <span class="sim-vtick">✓</span>
+                      <span class="v-dot big">✓</span>
                     </div>
                   </div>
                 </div>
@@ -523,7 +469,7 @@
                     </div>
                     <div class="ai-sim">
                       <div class="ai-prompt">لخّص الرسائل المهمة اليوم</div>
-                      <div class="ai-reply">معالجة ذكية سريعة داخل التطبيق دون مغادرة محادثتك.</div>
+                      <div class="ai-reply">محرك محلي مشفّر يعالج طلباتك بسرعة داخل التطبيق بدون مغادرة محادثتك.</div>
                     </div>
                     <div class="ota-bar">
                       <div>
@@ -570,22 +516,22 @@
         </div>
       </section>
 
-      <!-- المزايا الأساسية (Bento Architecture) -->
+      <!-- شبكة المميزات (Bento Grid) -->
       <section id="features" class="section">
         <div class="container">
           <div class="section-head">
-            <span class="kicker">مبني في أساس النظام</span>
-            <h2>أشياء حقيقية تصنع الفرق — بدون حشو</h2>
-            <p>كل ميزة هنا مطوّرة ومشتغلة فعلياً داخل تطبيق الأندرويد.</p>
+            <span class="section-kicker">مصمّم بتفاصيل حقيقية</span>
+            <h2 class="section-title">كل ما تحتاجه داخل تطبيق واحد فخم</h2>
+            <p class="section-desc">بدون حشو أو قوالب ويب مغلّفة — أداء <bdi dir="ltr">Native</bdi> وخصوصية مبنية في أساس التطبيق.</p>
           </div>
 
           <div class="bento-grid">
             <article class="bento-card bento-wide">
-              <div class="bento-ico">
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div class="bento-icon icon-purple">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
-              <h3>تمويه كامل على مستوى النظام وإخفاء عند الخروج</h3>
-              <p>استبدال أيقونة واسم التطبيق فعلياً في لانشر الهاتف بـ 7 تطبيقات يومية مختلفة، وبمجرد خروجك تتحوّل الشاشة إلى التطبيق المموّه وتبقى الروابط الواردة محجوزة حتى تفك القفل.</p>
+              <h3>نظام التمويه الذكي وإخفاء الأيقونة (7 أوضاع)</h3>
+              <p>حوّل أيقونة واسم <bdi dir="ltr">nexaH</bdi> على الشاشة الرئيسية فعلياً إلى تطبيق نظام يومي مع إخفاء تلقائي فور خروجك، وبقاء الروابط العميقة محجوزة خلف شاشة القفل.</p>
               <div class="chip-row">
                 <span>الحاسبة</span>
                 <span>مفكرة السادس</span>
@@ -598,30 +544,30 @@
             </article>
 
             <article class="bento-card">
-              <div class="bento-ico ico-em">
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div class="bento-icon icon-cyan">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v2h-3z"/></svg>
               </div>
-              <h3>تشفير ودرع خصوصية</h3>
-              <p>تشفير <span class="nowrap" dir="ltr">AES-GCM</span> للبيانات الحساسة، منع لقطات وتسجيل الشاشة (<bdi dir="ltr">FLAG_SECURE</bdi>)، قفل بالبصمة، وتعطيل النسخ الاحتياطي للنظام.</p>
+              <h3>بطاقات هوية <span class="nowrap" dir="ltr">3D&nbsp;QR</span></h3>
+              <p>بطاقة ثلاثية الأبعاد بـ 4 ثيمات فخمة، قابلة للتدوير والتصدير كصورة عالية الدقة ومشاركتها برابط موثّق يفتح حسابك تلقائياً.</p>
             </article>
 
             <article class="bento-card">
-              <div class="bento-ico ico-blue">
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v2h-3z"/></svg>
+              <div class="bento-icon icon-amber">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               </div>
-              <h3>هوية <span class="nowrap" dir="ltr">3D&nbsp;QR</span> وروابط موثّقة</h3>
-              <p>معرّف قصير مثل <bdi dir="ltr">@H</bdi> مع بطاقة قابلة للتدوير والتصدير كصورة عالية الدقة بـ 4 ثيمات، مربوطة بـ <bdi dir="ltr">assetlinks.json</bdi> لمنع الانتحال.</p>
+              <h3>درع خصوصية وتشفير <span class="nowrap" dir="ltr">AES-GCM</span></h3>
+              <p>حماية الشاشة من التصوير (<bdi dir="ltr">FLAG_SECURE</bdi>)، قفل بالبصمة، تعطيل النسخ الاحتياطي للنظام، ومعالجة محلية للبيانات الحساسة.</p>
             </article>
 
             <article class="bento-card bento-wide">
-              <div class="bento-ico ico-sl">
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <div class="bento-icon icon-emerald">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></svg>
               </div>
-              <h3>مجتمع متكامل مبني بأداء <bdi dir="ltr">Native</bdi> حقيقي</h3>
-              <p>ليس صفحة ويب مغلّفة: تطبيق <bdi dir="ltr">Kotlin</bdi> مع <bdi dir="ltr">Jetpack Compose</bdi> وحجم تثبيت خفيف وسريع الاستجابة، يضم قنوات موثّقة يدوياً، مساحات جماعية، منشورات، قصصاً وملاحظات يومية بعدّاد التزام، وتعدد حسابات وموسيقى وإطارات مع مساعد ذكي محلي وتحديثات <bdi dir="ltr">OTA</bdi>.</p>
+              <h3>مجتمع متكامل بأداء <bdi dir="ltr">Kotlin Native</bdi> ومساعد ذكي</h3>
+              <p>قنوات موثّقة يدوياً، مساحات جماعية، قصص وملاحظات يومية بعدّاد التزام، تعدد حسابات، وموسيقى وإطارات — مع محرك ذكاء اصطناعي مشفّر محلياً وتحديثات <bdi dir="ltr">OTA</bdi> تلقائية.</p>
               <div class="chip-row">
                 <span>قنوات موثّقة</span>
-                <span>مساحات جماعية</span>
+                <span>مساحات</span>
                 <span>قصص وملاحظات</span>
                 <span>تعدد حسابات</span>
                 <span>مساعد محلي</span>
@@ -632,20 +578,20 @@
         </div>
       </section>
 
-      <!-- جدول مقارنة صريح -->
+      <!-- جدول مقارنة -->
       <section id="compare" class="section">
         <div class="container">
           <div class="section-head">
-            <span class="kicker">مقارنة مباشرة</span>
-            <h2>لماذا ينتقل المستخدمون إلى <bdi dir="ltr">nexaH</bdi>؟</h2>
+            <span class="section-kicker">مقارنة سريعة</span>
+            <h2 class="section-title">شنو يفرّق <bdi dir="ltr">nexaH</bdi> عن التطبيقات التقليدية؟</h2>
           </div>
 
           <div class="compare-wrap">
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>القدرة الفعلية</th>
-                  <th class="col-nexah" dir="ltr">nexaH</th>
+                  <th>الميزة المؤثرة</th>
+                  <th class="col-nexah"><bdi dir="ltr">nexaH</bdi></th>
                   <th>تطبيقات تقليدية</th>
                 </tr>
               </thead>
@@ -658,7 +604,7 @@
                 <tr>
                   <td>منع تصوير الشاشة مع حجز الروابط خلف القفل</td>
                   <td class="col-nexah"><span class="cmp-yes" aria-label="متوفر">✓</span></td>
-                  <td><span class="cmp-mid">محدود</span></td>
+                  <td><span class="cmp-muted">محدود</span></td>
                 </tr>
                 <tr>
                   <td>بطاقة هوية <span class="nowrap" dir="ltr">3D&nbsp;QR</span> بـ 4 ثيمات وتصدير صورة</td>
@@ -668,15 +614,15 @@
                 <tr>
                   <td>روابط موثّقة (<bdi dir="ltr">App Links</bdi>) تفتح التطبيق مباشرة</td>
                   <td class="col-nexah"><span class="cmp-yes" aria-label="متوفر">✓</span></td>
-                  <td><span class="cmp-yes-muted">جزئياً</span></td>
+                  <td><span class="cmp-muted">جزئياً</span></td>
                 </tr>
                 <tr>
-                  <td>مساعد ذكي مدمج مشفّر محلياً</td>
+                  <td>مساعد ذكي مدمج ومشفّر محلياً</td>
                   <td class="col-nexah"><span class="cmp-yes" aria-label="متوفر">✓</span></td>
                   <td><span class="cmp-no" aria-label="غير متوفر">—</span></td>
                 </tr>
                 <tr>
-                  <td>تحديثات <bdi dir="ltr">OTA</bdi> مع بصمة <span class="nowrap" dir="ltr">SHA-256</span> علنية لكل نسخة</td>
+                  <td>تحديث داخلي <bdi dir="ltr">OTA</bdi> وبصمة تحقق علنية <span class="nowrap" dir="ltr">SHA-256</span></td>
                   <td class="col-nexah"><span class="cmp-yes" aria-label="متوفر">✓</span></td>
                   <td><span class="cmp-no" aria-label="غير متوفر">—</span></td>
                 </tr>
@@ -686,87 +632,94 @@
         </div>
       </section>
 
-      <!-- التثبيت والتحقق الأمني -->
-      <section id="verify" class="section">
+      <!-- دليل التثبيت (3 خطوات) -->
+      <section id="install" class="section">
         <div class="container">
           <div class="section-head">
-            <span class="kicker">التثبيت والتحقق</span>
-            <h2>ثبّت بأمان وتأكد أن النسخة أصلية</h2>
-            <p>كل ملف تثبيت يوقّع بشهادة ثابتة واحدة ومرتبط بملف <bdi dir="ltr">assetlinks.json</bdi> عبر <bdi dir="ltr">HTTPS</bdi>.</p>
+            <span class="section-kicker">دقيقة واحدة فقط</span>
+            <h2 class="section-title">طريقة تثبيت <bdi dir="ltr">nexaH</bdi> على الأندرويد</h2>
           </div>
 
-          <ol class="steps-grid">
-            <li class="step-card">
-              <span class="step-num" dir="ltr">1</span>
-              <div>
-                <h3>حمّل <bdi dir="ltr">nexaH.apk</bdi></h3>
-                <p>اضغط زر التحميل، وإذا ظهر تنبيه كروم الافتراضي اختر <strong>«التنزيل على أي حال»</strong>.</p>
-              </div>
-            </li>
-            <li class="step-card">
-              <span class="step-num" dir="ltr">2</span>
-              <div>
-                <h3>أكمل التثبيت</h3>
-                <p>اسمح للمتصفح بالتثبيت من هذا المصدر عند الطلب ثم اضغط تثبيت.</p>
-              </div>
-            </li>
-            <li class="step-card">
-              <span class="step-num" dir="ltr">3</span>
-              <div>
-                <h3>فعّل فتح الروابط</h3>
-                <p>من إعدادات التطبيق ← <strong>الفتح افتراضياً</strong> تأكد من تفعيل <bdi dir="ltr">nexa-h.pages.dev</bdi>.</p>
-              </div>
-            </li>
-          </ol>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num" dir="ltr">01</span>
+              <h3>حمّل ملف <bdi dir="ltr">APK</bdi> الرسمي</h3>
+              <p>اضغط على زر التحميل، وعند ظهور تنبيه كروم الافتراضي اختر <strong>«التنزيل على أي حال»</strong>.</p>
+            </article>
 
-          <div class="spec-bar">
-            <div class="spec-cell">
-              <span class="spec-label">الإصدار</span>
-              <strong id="releaseVersionVal" dir="ltr">v4.7.1</strong>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-label">الحجم</span>
-              <strong id="releaseSizeVal" dir="ltr">6.5 MB</strong>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-label">آخر تحديث</span>
-              <strong id="releaseDateVal">آخر نسخة</strong>
-            </div>
+            <article class="step-card">
+              <span class="step-num" dir="ltr">02</span>
+              <h3>اسمح بالتثبيت وثبّت التطبيق</h3>
+              <p>عند ظهور تنبيه أندرويد، فعّل «السماح من هذا المصدر» للمتصفح ثم اضغط تثبيت.</p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num" dir="ltr">03</span>
+              <h3>فعّل الفتح المباشر للروابط</h3>
+              <p>من إعدادات التطبيق ← <strong>الفتح افتراضياً</strong> تأكد من تفعيل <bdi dir="ltr">nexa-h.pages.dev</bdi> ليُفتح كل رابط مباشرة داخل <bdi dir="ltr">nexaH</bdi>.</p>
+            </article>
           </div>
+        </div>
+      </section>
 
-          <div class="verify-table">
-            <div class="verify-row">
-              <div class="verify-head">
-                <span class="verify-label">اسم الحزمة (<bdi dir="ltr">Package</bdi>)</span>
+      <!-- قسم الأمان والتحقق من البصمة -->
+      <section id="security" class="section">
+        <div class="container">
+          <div class="trust-panel">
+            <div class="trust-header">
+              <div>
+                <span class="section-kicker">الشفافية والأمان</span>
+                <h2 class="trust-title">تأكّد أن النسخة أصلية وغير معدّلة</h2>
+                <p class="trust-desc">ملفات التثبيت الرسمية موقّعة رقمياً بشهادة واحدة ثابتة ومربوطة بملف <bdi dir="ltr">assetlinks.json</bdi> عبر <bdi dir="ltr">HTTPS</bdi>.</p>
               </div>
-              <code class="mono-block" dir="ltr">com.mynotex.v2</code>
+              <div class="release-mini-stats">
+                <div class="stat-box">
+                  <small>الإصدار</small>
+                  <strong id="releaseVersionVal" dir="ltr">v4.7.1</strong>
+                </div>
+                <div class="stat-box">
+                  <small>الحجم</small>
+                  <strong id="releaseSizeVal" dir="ltr">6.5 MB</strong>
+                </div>
+                <div class="stat-box">
+                  <small>التحديث</small>
+                  <strong id="releaseDateVal">أحدث نسخة</strong>
+                </div>
+              </div>
             </div>
 
-            <div class="verify-row">
-              <div class="verify-head">
-                <span class="verify-label">بصمة شهادة التوقيع الرسمية (<span class="nowrap" dir="ltr">SHA-256</span>)</span>
-                <button id="copyCertShaBtn" type="button" class="copy-btn">نسخ</button>
+            <div class="hash-list">
+              <div class="hash-row">
+                <span class="hash-label">اسم الحزمة (<bdi dir="ltr">Package</bdi>)</span>
+                <code class="hash-code" dir="ltr">com.mynotex.v2</code>
               </div>
-              <code id="certShaVal" class="mono-block" dir="ltr">96:58:D6:06:A4:FE:3F:F9:B0:7F:F7:92:F9:6A:B1:1A:4F:0D:24:27:CA:81:12:DF:27:AF:F8:7C:83:DB:0E:63</code>
-            </div>
 
-            <div id="apkShaRow" class="verify-row" hidden>
-              <div class="verify-head">
-                <span class="verify-label">بصمة ملف آخر إصدار (<span class="nowrap" dir="ltr">APK&nbsp;SHA-256</span>)</span>
-                <button id="copyApkShaBtn" type="button" class="copy-btn">نسخ</button>
+              <div class="hash-row">
+                <div class="hash-head">
+                  <span class="hash-label">بصمة شهادة التوقيع الرسمية (<span class="nowrap" dir="ltr">SHA-256</span>)</span>
+                  <button id="copyCertShaBtn" type="button" class="copy-chip">نسخ</button>
+                </div>
+                <code id="certShaVal" class="hash-code" dir="ltr">96:58:D6:06:A4:FE:3F:F9:B0:7F:F7:92:F9:6A:B1:1A:4F:0D:24:27:CA:81:12:DF:27:AF:F8:7C:83:DB:0E:63</code>
               </div>
-              <code id="apkShaVal" class="mono-block" dir="ltr">—</code>
+
+              <div id="apkShaRow" class="hash-row" hidden>
+                <div class="hash-head">
+                  <span class="hash-label">بصمة ملف آخر إصدار (<span class="nowrap" dir="ltr">APK&nbsp;SHA-256</span>)</span>
+                  <button id="copyApkShaBtn" type="button" class="copy-chip">نسخ</button>
+                </div>
+                <code id="apkShaVal" class="hash-code" dir="ltr">—</code>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- الأسئلة السريعة -->
+      <!-- أسئلة سريعة -->
       <section id="faq" class="section">
         <div class="container">
           <div class="section-head">
-            <span class="kicker">أسئلة سريعة</span>
-            <h2>إجابات واضحة قبل التحميل</h2>
+            <span class="section-kicker">أسئلة سريعة</span>
+            <h2 class="section-title">إجابات واضحة قبل التحميل</h2>
           </div>
 
           <div class="faq-list">
@@ -775,53 +728,34 @@
               <p>هذا تنبيه افتراضي يظهر لأي ملف <bdi dir="ltr">APK</bdi> يُحمَّل خارج متجر <bdi dir="ltr">Google&nbsp;Play</bdi> ولا يعني وجود خلل في التطبيق. اضغط «التنزيل على أي حال»، ويمكنك مقارنة بصمة الملف بالبيانات الرسمية أعلاه.</p>
             </details>
             <details class="faq-item">
-              <summary>كيف أتأكد أن النسخة التي حمّلتها أصلية وغير معدّلة؟</summary>
-              <p>جميع التحديثات موقّعة رقمياً بنفس المفتاح الثابت المرتبط بملف <bdi dir="ltr">assetlinks.json</bdi>، وتظهر بصمة آخر إصدار (<span class="nowrap" dir="ltr">SHA-256</span>) تلقائياً فور نشره.</p>
+              <summary>كيف أتأكد أن النسخة التي حمّلتها أصلية؟</summary>
+              <p>جميع التحديثات موقّعة بنفس المفتاح الثابت المرتبط بملف <bdi dir="ltr">assetlinks.json</bdi>، وتظهر بصمة آخر إصدار (<span class="nowrap" dir="ltr">SHA-256</span>) تلقائياً فور نشره.</p>
             </details>
             <details class="faq-item">
-              <summary>ماذا أفعل إذا فتح رابط الحساب داخل المتصفح لا التطبيق؟</summary>
+              <summary>إذا فتح رابط الحساب داخل المتصفح بدلاً من التطبيق؟</summary>
               <p>افتح <strong>إعدادات الهاتف ← التطبيقات ← <bdi dir="ltr">nexaH</bdi> ← الفتح افتراضياً</strong> وتأكد من تفعيل <strong>فتح الروابط المدعومة</strong> ووجود <bdi dir="ltr">nexa-h.pages.dev</bdi> ضمنها.</p>
             </details>
-            <details class="faq-item">
-              <summary>كيف أحصل على التحديثات الجديدة مستقبلاً؟</summary>
-              <p>التطبيق ينبّهك داخلياً عند صدور نسخة جديدة عبر نظام <bdi dir="ltr">OTA</bdi>، كما يمكنك دائماً تحميل أحدث إصدار مباشرة من هذه الصفحة.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- دعوة تحميل ختامية -->
-      <section class="cta-band">
-        <div class="container">
-          <div class="cta-box">
-            <h2>جاهز تجرّب <bdi dir="ltr">nexaH</bdi>؟</h2>
-            <p>ملف تثبيت واحد، بدون إعلانات، وخصوصية مبنية في أساس التطبيق.</p>
-            <a href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" class="btn btn-primary btn-lg" data-download-link>
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              <span>تحميل آخر نسخة</span>
-              <span id="ctaDownloadMeta" class="btn-meta" dir="ltr">v4.7.1</span>
-            </a>
           </div>
         </div>
       </section>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand-word" dir="ltr">nexa<span class="brand-accent">H</span></span>
-        <span class="footer-meta">© <bdi dir="ltr">2026</bdi> · <bdi dir="ltr">Android Native</bdi></span>
+      <div class="footer-brand">
+        <span class="brand-name"><bdi dir="ltr">nexaH</bdi></span>
+        <span class="footer-copy">© <bdi dir="ltr">2026</bdi> جميع الحقوق محفوظة</span>
       </div>
       <div class="footer-links">
-        <a href="/.well-known/assetlinks.json" target="_blank" rel="noopener noreferrer" dir="ltr">assetlinks.json</a>
-        <a href="#verify">التحقق من البصمة</a>
+        <a href="/.well-known/assetlinks.json" target="_blank" rel="noopener noreferrer" dir="ltr">App Links JSON</a>
+        <a href="#security">التحقق من البصمة</a>
         <a href="https://github.com/ebdbdidnndbd/nexah-links/releases/latest/download/nexaH.apk" data-download-link>تحميل مباشر</a>
       </div>
     </div>
   </footer>
 
-  <!-- شريط تحميل سفلي مصمت يظهر على الموبايل بعد تجاوز الهيرو -->
+  <!-- شريط تحميل سفلي مصمت للموبايل يظهر بعد التمرير -->
   <div id="stickyBar" class="sticky-bar" hidden>
     <div class="sticky-info">
       <strong dir="ltr">nexaH</strong>
