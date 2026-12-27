@@ -20,16 +20,16 @@ function getMetaForPath(pathname) {
     const handle = sanitizeToken(first);
     if (!handle) return null;
     return {
-      title: `حساب @${handle} على nexaH`,
-      desc: `اضغط لفتح حساب @${handle} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.`
+      title: `@${handle} — nexaH`,
+      desc: `افتح حساب @${handle} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.`
     };
   }
   if (first.toLowerCase() === "u" && segs.length >= 2) {
     const handle = sanitizeToken(segs[1]);
     if (!handle) return null;
     return {
-      title: `حساب @${handle} على nexaH`,
-      desc: `اضغط لفتح حساب @${handle} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.`
+      title: `@${handle} — nexaH`,
+      desc: `افتح حساب @${handle} مباشرة داخل تطبيق nexaH أو حمّل أحدث نسخة للأندرويد.`
     };
   }
   if (first.toLowerCase() === "c" && segs.length >= 2) {
@@ -37,15 +37,15 @@ function getMetaForPath(pathname) {
     if (!spaceId) return null;
     return {
       title: `مساحة على nexaH`,
-      desc: `انضم مباشرة إلى مساحة ${spaceId} داخل تطبيق nexaH أو حمّل التطبيق للأندرويد.`
+      desc: `افتح مساحة ${spaceId} مباشرة داخل تطبيق nexaH أو حمّل التطبيق للأندرويد.`
     };
   }
   if (first.toLowerCase() === "invite" && segs.length >= 2) {
     const code = sanitizeToken(segs[1]);
     if (!code) return null;
     return {
-      title: `دعوة خاصة للانضمام إلى nexaH`,
-      desc: `استخدم رمز الدعوة ${code} بعد تحميل تطبيق nexaH للأندرويد.`
+      title: `دعوة إلى nexaH`,
+      desc: `استخدم رمز الدعوة ${code} بعد تثبيت تطبيق nexaH على جهازك.`
     };
   }
   return null;
