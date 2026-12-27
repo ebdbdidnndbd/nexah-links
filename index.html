@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nexaH • فتح داخل التطبيق</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top right, #2e1065, #090914 60%);
+      color: #fff; font-family: system-ui, -apple-system, sans-serif; padding: 20px;
+    }
+    .card {
+      width: 100%; max-width: 380px; text-align: center; padding: 32px 24px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 26px; backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 1px; }
+    p { margin: 0 0 24px; color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+    .btn {
+      display: inline-block; width: 100%; box-sizing: border-box; padding: 14px;
+      border-radius: 16px; text-decoration: none; color: #fff; font-weight: 800;
+      background: linear-gradient(135deg, #8b5cf6, #0ea5e9);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>nexaH</h1>
+    <p id="desc">جاري تحويلك مباشرة إلى داخل التطبيق...</p>
+    <a id="openBtn" class="btn" href="mynotex://open">فتح في تطبيق nexaH</a>
+  </div>
+  <script>
+    const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+    let deepLink = "mynotex://open";
+    if (path.startsWith("@")) {
+      deepLink = "mynotex://u/" + path.slice(1);
+      document.getElementById("desc").textContent = "افتح حساب " + path + " مباشرة داخل nexaH";
+    } else if (path.startsWith("u/") || path.startsWith("c/") || path.startsWith("invite/")) {
+      deepLink = "mynotex://" + path;
+    }
+    document.getElementById("openBtn").href = deepLink;
+    window.location.href = deepLink;
+  </script>
+</body>
+</html>
