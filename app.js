@@ -5,7 +5,7 @@
   const DEFAULT_APK_URL = `https://github.com/${RELEASE_REPO}/releases/latest/download/nexaH.apk`;
   const EDGE_RELEASE_API = "/api/release";
   const GITHUB_RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`;
-  const ANDROID_PACKAGE = "com.mynotex.v2";
+  const ANDROID_PACKAGE = "com.nexah.app";
   const REEL_DURATION_MS = 4800;
 
   const isAndroid = /Android/i.test(navigator.userAgent || "");
