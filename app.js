@@ -401,7 +401,7 @@
     document.querySelectorAll("[data-download-link]").forEach((link) => {
       link.setAttribute("href", DEFAULT_APK_URL);
       link.addEventListener("click", () => {
-        showToast("بدأ التحميل — إن ظهر تنبيه كروم اضغط «التنزيل على أي حال».");
+        showToast("بدأ تنزيل أحدث نسخة رسمية من nexaH...");
       });
     });
   }
