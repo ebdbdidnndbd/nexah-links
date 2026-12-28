@@ -1,4 +1,8 @@
 User-agent: *
-Allow: /
+Allow: /$
+Disallow: /@
+Disallow: /u/
+Disallow: /c/
+Disallow: /invite/
 
 Sitemap: https://nexa-h.pages.dev/sitemap.xml
